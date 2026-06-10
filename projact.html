@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body style="background-color: #391925;">
+    <div class="check">
+        <input type="text" placeholder="User Name">
+        <input type="email" placeholder="Email">
+      <div class="password-container">
+            <input type="password" id="password" placeholder="Password">
+            <span onclick="togglePassword()">👁</span>
+        </div>
+       <div style="display:flex; align-items:center; gap:8px;">
+    <input id="check" type="checkbox">
+    <label for="check" style="color:#8B3A3A; font-size:14px; font-style: inter;">I agree to terms</label>
+</div>
+        <button id="boton">Sign up</button>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+<script>
+    emailjs.init("OgN30yzm5DXnmOC4T");
+
+    // Eye toggle
+    function togglePassword() {
+        const input = document.getElementById("password");
+        input.type = input.type === "password" ? "text" : "password";
+    }
+
+    // Sign up
+    document.getElementById("boton").addEventListener("click", function() {
+        const username = document.querySelector('input[type="text"]').value;
+        const email = document.querySelector('input[type="email"]').value;
+        const password = document.getElementById("password").value;
+
+        if (!username || !email || !password) {
+            alert("Please fill all fields!");
+            return;
+        }
+
+        const otp = Math.floor(100000 + Math.random() * 900000);
+
+        emailjs.send("service_o9efbdd", "template_63foi61", {
+            email: email,
+            passcode: otp,
+            time: new Date().toLocaleString()
+        }).then(function() {
+            const userOtp = prompt("A verification code has been sent to your email. Enter it here:");
+            if (parseInt(userOtp) === otp) {
+                alert("✅ Registration successful! Welcome " + username);
+                window.location.href = "Todo.html";
+            } else {
+                alert("❌ Wrong code! Please try again.");
+            }
+        }).catch(function(error) {
+            alert("Error: " + error.text);
+        });
+    });
+</script>
+</body>
+</html>

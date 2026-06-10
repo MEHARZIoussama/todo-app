@@ -1,0 +1,85 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #391925;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.check {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 40px 35px;
+    border-radius: 10px;
+    width: 320px;
+    background-color: #FFEAD4;
+}
+
+.check input {
+    display: block;
+    border-radius: 5px;
+    width: 100%;
+    height: 35px;
+    border: none;
+    padding: 5px 10px;
+    background-color: white;
+    outline: none;
+}
+
+.password-container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    background-color: white;
+    border-radius: 5px;
+    width: 100%;
+    height: 35px;
+    padding-right: 10px;
+}
+
+.password-container input {
+    border: none;
+    outline: none;
+    background: transparent;
+    flex: 1;
+    height: 100%;
+    padding: 5px 10px;
+    width: 100%;
+}
+
+.password-container span {
+    cursor: pointer;
+    font-size: 18px;
+    user-select: none;
+}
+
+#check {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+#boton {
+    display: block;
+    width: 100%;
+    height: 40px;
+    background-color: #C85200;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 5px;
+}
+
+#boton:hover {
+    background-color: #a84444;
+}
